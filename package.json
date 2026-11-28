@@ -1,0 +1,14 @@
+{
+  "name": "@designtime.baihe/atelier-ds", "version": "0.1.0",
+  "description": "有质感的全域设计系统，给 Agent 的工作流、设计变量和可运行模板。",
+  "type": "module", "license": "MIT", "author": "DesignTime Studio",
+  "repository": {"type":"git","url":"git+https://github.com/ok-dqt/atelier-ds.git"},
+  "homepage": "https://designtime-products.longbonus2.chatgpt.site/",
+  "keywords": ["agent-skill","design-system","design-tokens","opc","smartisan-inspired"],
+  "engines": {"node": ">=20"},
+  "bin": {"atelier-ds":"bin/atelier-ds.mjs"},
+  "exports": {"./tokens":"./src/tokens.json","./tokens.css":"./styles/tokens.css","./atelier.css":"./styles/atelier.css","./skill":"./skill/SKILL.md","./package.json":"./package.json"},
+  "files": ["bin","src","styles","templates","skill","docs","README.md","LICENSE","NOTICE.md"],
+  "scripts": {"build":"node src/build.mjs","test":"node --test","prepack":"npm run build && npm test"},
+  "publishConfig": {"access":"public"}
+}

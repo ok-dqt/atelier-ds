@@ -1,0 +1,3 @@
+# Attribution and naming
+Atelier DS is an independent, unofficial DesignTime Studio project inspired by Smartisan OS's physical materials, restraint and typography. It is not affiliated with or endorsed by Smartisan. Smartisan and its marks belong to their owners.
+Reference: [lemonteaau/smartisan-ui-skill](https://github.com/lemonteaau/smartisan-ui-skill), which separately identifies MIT code/docs and CC BY 4.0 reference assets. Atelier DS does not redistribute that implementation, the reference assets, Smartisan logos, screenshots, fonts or icon packs. UI examples and source here are original. Typeface stacks refer to system fonts only; no fonts are shipped. Any user-supplied material requires its own license or authorization.
