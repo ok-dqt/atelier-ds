@@ -143,6 +143,12 @@
         "editorial",
         "statement"
       ]
+    },
+    "artMode": {
+      "enum": [
+        "light",
+        "dark"
+      ]
     }
   },
   "allOf": [
@@ -319,6 +325,28 @@
         "not": {
           "required": [
             "image"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "enum": [
+              "mobile",
+              "desktop",
+              "site",
+              "operations",
+              "launcher"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "artMode"
           ]
         }
       }

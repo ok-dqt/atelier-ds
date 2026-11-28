@@ -1,9 +1,8 @@
 @import url('./tokens.css');
 @import url('./profiles.css');
 *,*::before,*::after{box-sizing:border-box}
-:root{color-scheme:light}
 body{margin:0;min-height:100dvh;display:flow-root;background:var(--at-page,var(--at-bg));color:var(--at-ink);font:1rem/var(--at-leading) var(--at-font)}
-a{color:var(--at-accent);text-underline-offset:.2em}
+a{color:var(--at-link);text-underline-offset:.2em}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--at-focus);outline-offset:3px}
 .at-frame{width:min(100% - 32px,76rem);margin-inline:auto;padding:var(--at-space-6) 0}
@@ -33,6 +32,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .at-empty{text-align:center;padding:var(--at-space-7) var(--at-space-4);border:1px dashed var(--at-border);color:var(--at-muted)}
 .at-form-error{color:var(--at-danger);font-weight:700}
 .at-dialog{width:min(32rem,100% - 32px);border:1px solid var(--at-border);border-radius:var(--at-radius);background:var(--at-surface);color:var(--at-ink);padding:24px;box-shadow:var(--at-shadow)}
-.at-dialog::backdrop{background:#25221F75}
+.at-dialog::backdrop{background:var(--at-overlay)}
 @media (max-width:640px){.at-dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:var(--at-radius-lg) var(--at-radius-lg) 0 0;padding:24px 16px max(24px,env(safe-area-inset-bottom))}.at-panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}

@@ -47,7 +47,7 @@ async function install(){
  if(await exists(base)&& (await readdir(base)).length)throw new Error('目标 Skill 目录不是空目录，未覆盖。');
  const names=['foundations','surfaces','qa','source-map','brand'];
  const refs=await Promise.all(names.map(async n=>[n+'.md',await bundled('skill/references/'+n+'.md')]));
- const files=await Promise.all([['SKILL.md','skill/SKILL.md'],['tokens.json','src/tokens.json'],['tokens.css','styles/tokens.css'],['atelier.css','styles/atelier.css'],['profiles.css','styles/profiles.css'],['brief.schema.json','src/brief.schema.json']].map(async ([n,p])=>[n,await bundled(p)]));
+ const files=await Promise.all([['SKILL.md','skill/SKILL.md'],['tokens.json','src/tokens.json'],['tokens.css','styles/tokens.css'],['atelier.css','styles/atelier.css'],['profiles.css','styles/profiles.css'],['appearance.js','styles/appearance.js'],['brief.schema.json','src/brief.schema.json']].map(async ([n,p])=>[n,await bundled(p)]));
  await writeGroup(base,files);
  await writeGroup(join(base,'references'),refs);
  console.log('已安装项目 Skill：'+relative(process.cwd(),base)+'/SKILL.md');
@@ -62,7 +62,7 @@ async function output(){
  // A full, linked demonstration keeps navigation useful even when one surface is customized.
  const files=entries.map(k=>[k+'.html',render(k,k===key||key==='all'?{title:parsed['--title'],subtitle:parsed['--subtitle']}:{})]);
  files.push(['index.html',render('index')]);
- for(const n of ['tokens.css','atelier.css','profiles.css','examples.css','interactions.js'])files.push([n,await bundled('styles/'+n)]);
+ for(const n of ['tokens.css','atelier.css','profiles.css','examples.css','interactions.js','appearance.js'])files.push([n,await bundled('styles/'+n)]);
  await writeGroup(dir,files);
  console.log(relative(process.cwd(),join(dir,key==='all'?'index.html':key+'.html')));
 }
@@ -76,7 +76,7 @@ async function compose(check=false){
  if(check){console.log(JSON.stringify({ok:true,surface:brief.surface,version,export:visual?'HTML + editable SVG':'HTML/CSS/JS'}));return}
  const dir=await safePath(parsed['--out']??'atelier-output');
  const files=[['index.html',composeHtml(brief,artwork)]];
- for(const f of ['tokens.css','atelier.css','profiles.css','composition.css','compose.js'])files.push([f,await bundled('styles/'+f)]);
+ for(const f of ['tokens.css','atelier.css','profiles.css','composition.css','compose.js','appearance.js'])files.push([f,await bundled('styles/'+f)]);
  if(artwork)files.push(['artwork.svg',artwork]);
  await writeGroup(dir,files);
  console.log(relative(process.cwd(),join(dir,'index.html')));

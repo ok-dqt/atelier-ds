@@ -100,3 +100,28 @@ test('publication modes validate, render distinctly, and do not invent product a
  assert.throws(()=>validate({...brief,layout:'editorial'}),/版式/);
  assert.throws(()=>validate({...brief,layout:'statement',image:{}}),/配图/);
 });
+
+test('dark theme resolves complete tokens with readable foreground and no yellow paper in graphics',async()=>{
+ const {validate,composeSvg}=await import('../src/compose.mjs');
+ const {darkColor,color,art}=JSON.parse(await readFile('src/tokens.json','utf8'));
+ const css=await readFile('styles/tokens.css','utf8');
+ assert.deepEqual(Object.keys(darkColor).sort(),Object.keys(color).sort());
+ assert.match(css,/prefers-color-scheme: dark/);
+ assert.match(css,/\[data-at-mode="light"\]/);
+ assert.match(css,/\[data-at-mode="dark"\]/);
+ const y=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((v,n,i)=>v+n*[.2126,.7152,.0722][i],0);
+ const ratio=(x,z)=>(Math.max(y(x),y(z))+.05)/(Math.min(y(x),y(z))+.05);
+ for(const t of [color,darkColor]){
+  for(const f of ['ink','muted','link'])for(const b of ['bg','surface','surface-raised','surface-recessed']) assert(ratio(t[f],t[b])>=4.5,`${f} over ${b}`);
+  for(const b of ['accent','accent-hover'])assert(ratio(t['on-accent'],t[b])>=4.5,b);
+ }
+ for(const mode of ['light','dark']){
+  for(const f of ['ink','muted'])assert(ratio(art[mode][f],art[mode].bg)>=4.5);
+  for(const [k,bg] of Object.entries(art.statementDark))assert(ratio(art.dark.ink,bg)>=4.5&&ratio(art.dark.muted,bg)>=4.5&&ratio(art.dark.accent[k],bg)>=4.5);
+  const b=validate({surface:'social',artMode:mode,title:'设计核验',summary:'深浅独立。',items:[{title:'正文'}]});
+  const asset=composeSvg(b);
+  assert(asset.includes('data-art-mode="'+mode+'"')&&asset.includes('fill="'+art[mode].bg+'"'));
+  assert.doesNotMatch(asset,/FAF7EF|EFECE3|url\(#stage\)/i);
+ }
+ assert.throws(()=>validate({surface:'mobile',artMode:'dark',title:'界面',summary:'正文',items:[{title:'正文'}]}),/artMode/);
+});

@@ -1,6 +1,6 @@
 const escapeMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 export const esc = val => String(val).replace(/[&<>"']/g,c=>escapeMap[c]);
-const art = `<div class="at-artwork"><svg viewBox="0 0 320 190" role="img" aria-label="原创绘图：一块带旋钮和指示灯的工作台面板" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="30" width="270" height="130" rx="12" fill="#e7e1d6" stroke="#817b71" stroke-width="2"/><rect x="42" y="47" width="164" height="96" rx="6" fill="#faf9f6" stroke="#a39a8c"/><path d="M62 117l24-13 21 5 20-31 20 12 31-17" fill="none" stroke="#b3322a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="251" cy="95" r="24" fill="#f9f7f1" stroke="#817b71" stroke-width="2"/><path d="M241 85l10 10" stroke="#23211e" stroke-width="3" stroke-linecap="round"/><circle cx="251" cy="130" r="4" fill="#b3322a"/></svg></div>`;
+const art = `<div class="at-artwork"><svg viewBox="0 0 320 190" role="img" aria-label="原创绘图：一块带旋钮和指示灯的工作台面板" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="30" width="270" height="130" rx="12" fill="var(--at-surface-recessed)" stroke="var(--at-hardware-rim)" stroke-width="2"/><rect x="42" y="47" width="164" height="96" rx="6" fill="var(--at-surface-raised)" stroke="var(--at-strong-border)"/><path d="M62 117l24-13 21 5 20-31 20 12 31-17" fill="none" stroke="var(--at-link)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="251" cy="95" r="24" fill="var(--at-surface)" stroke="var(--at-hardware-rim)" stroke-width="2"/><path d="M241 85l10 10" stroke="var(--at-ink)" stroke-width="3" stroke-linecap="round"/><circle cx="251" cy="130" r="4" fill="var(--at-link)"/></svg></div>`;
 export const templates={
  mobile:{label:'移动界面',title:'我的偏好',subtitle:'让工作台按你的节奏运行。'},
  desktop:{label:'桌面工具',title:'工作台',subtitle:'看清正在处理什么，决定下一步做什么。'},
@@ -17,8 +17,8 @@ const button=(label,id)=>`<button type="button" class="at-button at-button-prima
 const heading=(label,title,sub)=>`<p class="at-kicker">${label}</p><h1 class="at-heading">${title}</h1><p class="at-intro at-muted">${sub}</p>`;
 const scripts=`<script src="./interactions.js" defer></script>`;
 const frame=(title,key,body)=>`<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${title} · Atelier DS</title><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./examples.css">${scripts}</head>
-<body data-at-profile="${key==='index'?'site':key}"><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 0.2.0</span>':'<a href="./index.html">全部示例</a>'}</header>${body}</main></body></html>\n`;
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${title} · Atelier DS</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./examples.css">${scripts}</head>
+<body data-at-profile="${key==='index'?'site':key}"><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 0.4.0</span>':'<a href="./index.html">全部示例</a>'}</header>${body}</main></body></html>\n`;
 export function render(key, {title,subtitle}={}){
  if(key==='index')return frame('设计示例','index',`<section class="at-hero"><div>${heading('DesignTime Studio','有质感的工作界面','一套设计语言，六个可以直接打开的场景。')}`+
  `<ul class="at-catalog" aria-label="场景">${menu()}</ul></div>${art}</section>`);

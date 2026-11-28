@@ -1,6 +1,7 @@
 import {readFile,lstat,realpath} from 'node:fs/promises';
 import {dirname,resolve,relative,sep,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
+const {art:artPalette}=JSON.parse(await readFile(new URL('./tokens.json',import.meta.url),'utf8'));
 import {esc,templates} from './render.mjs';
 const colors={blue:['#3869AD','#6E9EDA','#152955','#F3F7FC'],red:['#A83942','#D26972','#512532','#FFF6F6'],green:['#3A6E4C','#73A286','#233E37','#F1F7F3']};
 export const surfaces=Object.keys(templates);
@@ -13,7 +14,7 @@ function itemText(d,k,n,required=false){
 }
 const urlFor=v=>{if(!v)return '';let u;try{u=new URL(v)}catch{throw Error('链接必须是绝对 HTTPS URL。')}if(u.protocol!=='https:'||u.username||u.password)throw Error('链接必须是无凭据的 HTTPS URL。');return u.href;};
 export function validate(d){
- keys(d,['surface','title','summary','brand','label','source','accent','items','image','grid','theme','layout'],'brief');
+ keys(d,['surface','title','summary','brand','label','source','accent','items','image','grid','theme','layout','artMode'],'brief');
  if(!surfaces.includes(d.surface))throw Error('surface 必须是 '+surfaces.join(', ')+' 之一。');
  const limit=['launch','social'].includes(d.surface)?3:d.surface==='launcher'?16:8;
  if(!Array.isArray(d.items)||d.items.length<1||d.items.length>limit)throw Error('当前场景需要 1–'+limit+' 个条目。');
@@ -34,6 +35,8 @@ export function validate(d){
  const layouts={launch:['reveal','statement'],social:['editorial','statement']};
  if(d.layout!==undefined&&!layouts[b.surface]?.includes(d.layout))throw Error('当前场景不支持该物料版式。');
  if(layouts[b.surface])b.layout=d.layout??layouts[b.surface][0];
+ if(d.artMode!==undefined&&(!layouts[b.surface]||!['light','dark'].includes(d.artMode)))throw Error('artMode 只适用图卡，值为 light 或 dark。');
+ if(d.artMode!==undefined)b.artMode=d.artMode;
  if(b.layout==='statement'&&d.image!==undefined)throw Error('宣言版式只排文字；有配图请切换版式。');
  if(d.image!==undefined){
 
@@ -76,7 +79,7 @@ const statuses={todo:'待开始',doing:'进行中',done:'已完成'};
 const caption=b=>b.source?`<p class="at-caption">来源：${esc(b.source)}</p>`:'';
 const links=i=>i.url?`<a class="at-button" href="${esc(i.url)}">打开${esc(i.title)}</a>`:'';
 const factRows=b=>b.items.map(i=>`<li><strong>${esc(i.title)}</strong>${i.detail?`<span>${esc(i.detail)}</span>`:''}${i.url?`<a href="${esc(i.url)}">原文</a>`:''}</li>`).join('');
-const full=(b,inner)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(b.title)}</title><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./composition.css"><script src="./compose.js" defer></script></head><body data-at-profile="${b.surface}">${inner}</body></html>\n`;
+const full=(b,inner)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(b.title)}</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./composition.css"><script src="./compose.js" defer></script></head><body data-at-profile="${b.surface}">${inner}</body></html>\n`;
 export function composeHtml(b, artwork){
  const title=esc(b.title),summary=esc(b.summary);
  const id=createHash('sha256').update(JSON.stringify({...b,image:undefined})).digest('hex').slice(0,18);
@@ -113,13 +116,11 @@ function wrap(text,width,max,field){
 const svgText=(arr,x,y,lineH,size,fill,weight=400,anchor='start')=>arr.map((s,i)=>`<text x="${x}" y="${y+i*lineH}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`).join('');
 export function composeSvg(b){
  const social=b.surface==='social', layout=b.layout??(social?'editorial':'reveal');
- const [base,light]=colors[b.accent];
  const w=social?1080:1600,h=social?1440:900, c=social?84:104;
  const statement=layout==='statement';
- const lightGround=social&&!statement;
- const ink=lightGround?'#252421':'#F8F4EA', muted=lightGround?'#564E47':'#D9CEC0';
- const baseBg=lightGround?'#EFECE3':statement?(b.accent==='red'?'#321D21':b.accent==='green'?'#192923':'#212737'):'#191A1D';
- const rule=lightGround?'#A69A8B':'#776B65';
+ const mode=b.artMode??(social&&!statement?'light':'dark');
+ const {ink,muted,rule,accent}=artPalette[mode];
+ const baseBg=statement&&mode==='dark'?artPalette.statementDark[b.accent]:artPalette[mode].bg;
  const typeHeight=social?80:76;
  const hasImage=Boolean(b.image);
  const budget=social?10:(hasImage?9:statement?15:18);
@@ -138,7 +139,6 @@ export function composeSvg(b){
  const ty=social?(statement?340:248):(statement?285:hasImage?280:243);
  const sy=ty+(title.length-1)*(typeHeight+12)+(social?81:73);
  const after=sy+(summary.length-1)*42;
- const defs='<defs><radialGradient id="stage"><stop stop-color="'+(lightGround?'#FAF7EF':statement?baseBg:'#2B2C2E')+'"/><stop offset="1" stop-color="'+baseBg+'"/></radialGradient></defs>';
  const facts=b.items.flatMap(i=>wrap(i.title+(i.detail?'：'+i.detail:''),social?30:(hasImage?25:41),2,'条目'));
  const stageY=hasImage&&social?after+58:167;
  const imgH=social?300:530;
@@ -146,10 +146,10 @@ export function composeSvg(b){
  const listY=hasImage&&social?stageY+imgH+67:social?Math.max(after+100,statement?860:650):Math.max(after+86,hasImage?537:554);
  const step=social?49:34, footerY=h-92;
  if(listY+(facts.length-1)*step>footerY-45)throw Error('正文或条目超出版面，请缩短或拆成另一张卡。');
- const factX=hasImage&&!social?c:lightGround?c:w/2;
+ const factX=(hasImage&&!social)||(social&&!statement)?c:w/2;
  const factAnchor=factX===c?'start':'middle';
  const sign=wrap(b.source||b.brand,social?37:55,1,'来源');
- const edited=lightGround&&!hasImage;
+ const edited=social&&!statement&&!hasImage;
  const rowBlock=edited?b.items.map((i,n)=>{
   const y=listY+n*172;
   const label=wrap(i.title,23,1,'条目标题');
@@ -158,5 +158,5 @@ export function composeSvg(b){
   return '<path d="M'+c+' '+(y-54)+'h'+(w-2*c)+'" stroke="'+rule+'" stroke-opacity=".46"/>'+svgText(label,c,y,45,35,ink,650)+svgText(detail,c,y+49,45,31,muted);
  }).join(''):'';
  const credit=hasImage?svgText(wrap('配图：'+b.image.credit,social?37:55,1,'配图署名'),c,footerY+31,22,21,muted):'';
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" lang="zh-CN" role="img" aria-label="${esc(b.title)}" data-layout="${layout}">${defs}<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect width="${w}" height="${h}" fill="url(#stage)"/><rect x="${c}" y="75" width="27" height="5" fill="${lightGround?base:light}"/>${svgText([b.brand],c,112,29,25,ink,650)}${svgText([b.label],w-c,112,29,22,muted,500,'end')}<path d="M${c} 137h${w-2*c} M${c} ${footerY-34}h${w-2*c}" stroke="${rule}"/>${svgText(title,tx,ty,typeHeight+12,typeHeight,ink,690,anchor)}${svgText(summary,tx,sy,42,30,muted,450,anchor)}${image}${edited?rowBlock:`<path d="M${factAnchor==='start'?factX:(w-46)/2} ${listY-47}h46" stroke="${lightGround?base:light}" stroke-width="3"/>${svgText(facts,factX,listY,step,27,ink,450,factAnchor)}`}${svgText(sign,c,footerY,26,22,muted)}${credit}</g></svg>\n`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" lang="zh-CN" role="img" aria-label="${esc(b.title)}" data-layout="${layout}" data-art-mode="${mode}"><g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect width="${w}" height="${h}" fill="${baseBg}"/><rect x="${c}" y="75" width="27" height="5" fill="${accent[b.accent]}"/>${svgText([b.brand],c,112,29,25,ink,650)}${svgText([b.label],w-c,112,29,22,muted,500,'end')}<path d="M${c} 137h${w-2*c} M${c} ${footerY-34}h${w-2*c}" stroke="${rule}"/>${svgText(title,tx,ty,typeHeight+12,typeHeight,ink,690,anchor)}${svgText(summary,tx,sy,42,30,muted,450,anchor)}${image}${edited?rowBlock:`<path d="M${factAnchor==='start'?factX:(w-46)/2} ${listY-47}h46" stroke="${accent[b.accent]}" stroke-width="3"/>${svgText(facts,factX,listY,step,27,ink,450,factAnchor)}`}${svgText(sign,c,footerY,26,22,muted)}${credit}</g></svg>\n`;
 }
