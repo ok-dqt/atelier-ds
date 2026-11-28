@@ -32,3 +32,4 @@
 .at-ops-doc table{table-layout:fixed}.at-ops-doc td input{accent-color:var(--at-accent);height:18px;width:18px;vertical-align:middle}.at-ops-doc td label{display:block;padding-block:4px}
 @media(max-width:660px){.at-production-desk,.at-graphic-work{grid-template-columns:minmax(0,1fr)}.at-production-desk aside{border-right:0;border-bottom:1px solid #ddd}.at-production-desk aside ul{display:flex;flex-wrap:wrap;gap:6px 20px;padding-left:19px}.at-production-desk aside li{margin:0}.at-graphic-social{width:min(100%,480px)}}
 @media print{body{background:#fff}.at-composition-nav,.at-no-print{display:none!important}.at-ops-doc{border:0;box-shadow:none;width:100%;padding:0;margin:0}.at-table tr{break-inside:avoid}.at-graphic-work{display:block}.at-graphic{box-shadow:none;max-width:none}}
+.at-art-meta h1{text-wrap:balance}

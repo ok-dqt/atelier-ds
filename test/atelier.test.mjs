@@ -16,7 +16,7 @@ test('installation is project-scoped and refuses overwrite',withTemp(async d=>{
  assert.equal(run(d,'init').status,0);
  const base=join(d,'.agents/skills/atelier-ds');
  assert.match(await readFile(join(base,'SKILL.md'),'utf8'),/^---\nname: atelier-ds/);
- assert.equal((await readdir(join(base,'references'))).length,4);
+ assert.equal((await readdir(join(base,'references'))).length,5);
  assert.equal(run(d,'init').status,1);
 }));
 test('path and symlink escape rejected',withTemp(async d=>{
@@ -84,3 +84,19 @@ test('composition validates image rights and local file boundary',withTemp(async
  b.image.path='fake.svg';b.image.rights='unknown';
  await writeFile(join(d,'bad.json'),JSON.stringify(b));assert.equal(run(d,'check','bad.json').status,1);
 }));
+
+test('publication modes validate, render distinctly, and do not invent product artwork',async()=>{
+ const {validate,composeSvg}=await import('../src/compose.mjs');
+ const brief={surface:'launch',brand:'DesignTime',title:'让工具接手重复工作',summary:'从岗位到简历，把决定权留在自己手上。',items:[{title:'JobRadar',detail:'先看匹配依据'}]};
+ const reveal=composeSvg(validate(brief));
+ const statement=composeSvg(validate({...brief,layout:'statement'}));
+ const editorial=composeSvg(validate({...brief,surface:'social'}));
+ assert.match(reveal,/data-layout="reveal"/);
+ assert.match(statement,/data-layout="statement"/);
+ assert.match(editorial,/data-layout="editorial"/);
+ assert.notEqual(reveal,statement);
+ assert.doesNotMatch(reveal,/<image|<circle|<pattern/);
+ assert.throws(()=>validate({...brief,surface:'mobile',layout:'statement'}),/版式/);
+ assert.throws(()=>validate({...brief,layout:'editorial'}),/版式/);
+ assert.throws(()=>validate({...brief,layout:'statement',image:{}}),/配图/);
+});

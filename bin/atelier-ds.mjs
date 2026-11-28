@@ -45,7 +45,7 @@ async function install(){
  const parsed=parse(args,['--dir']);
  const base=await safePath(parsed['--dir']??'.agents/skills/atelier-ds');
  if(await exists(base)&& (await readdir(base)).length)throw new Error('目标 Skill 目录不是空目录，未覆盖。');
- const names=['foundations','surfaces','qa','source-map'];
+ const names=['foundations','surfaces','qa','source-map','brand'];
  const refs=await Promise.all(names.map(async n=>[n+'.md',await bundled('skill/references/'+n+'.md')]));
  const files=await Promise.all([['SKILL.md','skill/SKILL.md'],['tokens.json','src/tokens.json'],['tokens.css','styles/tokens.css'],['atelier.css','styles/atelier.css'],['profiles.css','styles/profiles.css'],['brief.schema.json','src/brief.schema.json']].map(async ([n,p])=>[n,await bundled(p)]));
  await writeGroup(base,files);

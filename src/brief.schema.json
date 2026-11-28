@@ -136,6 +136,13 @@
         "mist",
         "graphite"
       ]
+    },
+    "layout": {
+      "enum": [
+        "reveal",
+        "editorial",
+        "statement"
+      ]
     }
   },
   "allOf": [
@@ -233,6 +240,85 @@
                 "theme"
               ]
             }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "const": "launch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "layout": {
+            "enum": [
+              "reveal",
+              "statement"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "const": "social"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "layout": {
+            "enum": [
+              "editorial",
+              "statement"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "enum": [
+              "mobile",
+              "desktop",
+              "site",
+              "operations",
+              "launcher"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "layout"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "layout"
+        ],
+        "properties": {
+          "layout": {
+            "const": "statement"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "image"
           ]
         }
       }

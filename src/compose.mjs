@@ -13,7 +13,7 @@ function itemText(d,k,n,required=false){
 }
 const urlFor=v=>{if(!v)return '';let u;try{u=new URL(v)}catch{throw Error('链接必须是绝对 HTTPS URL。')}if(u.protocol!=='https:'||u.username||u.password)throw Error('链接必须是无凭据的 HTTPS URL。');return u.href;};
 export function validate(d){
- keys(d,['surface','title','summary','brand','label','source','accent','items','image','grid','theme'],'brief');
+ keys(d,['surface','title','summary','brand','label','source','accent','items','image','grid','theme','layout'],'brief');
  if(!surfaces.includes(d.surface))throw Error('surface 必须是 '+surfaces.join(', ')+' 之一。');
  const limit=['launch','social'].includes(d.surface)?3:d.surface==='launcher'?16:8;
  if(!Array.isArray(d.items)||d.items.length<1||d.items.length>limit)throw Error('当前场景需要 1–'+limit+' 个条目。');
@@ -31,6 +31,10 @@ export function validate(d){
   if(b.items.some(i=>!i.url))throw Error('应用桌面每个入口必须有有效 HTTPS 地址。');
   b.grid=d.grid??3;b.theme=d.theme??'classic';
  }else if(d.grid!==undefined||d.theme!==undefined)throw Error('grid 和 theme 只适用于应用桌面。');
+ const layouts={launch:['reveal','statement'],social:['editorial','statement']};
+ if(d.layout!==undefined&&!layouts[b.surface]?.includes(d.layout))throw Error('当前场景不支持该物料版式。');
+ if(layouts[b.surface])b.layout=d.layout??layouts[b.surface][0];
+ if(b.layout==='statement'&&d.image!==undefined)throw Error('宣言版式只排文字；有配图请切换版式。');
  if(d.image!==undefined){
 
   if(!['site','launch','social'].includes(d.surface))throw Error('此场景不支持品牌配图。');
@@ -108,35 +112,51 @@ function wrap(text,width,max,field){
 }
 const svgText=(arr,x,y,lineH,size,fill,weight=400,anchor='start')=>arr.map((s,i)=>`<text x="${x}" y="${y+i*lineH}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`).join('');
 export function composeSvg(b){
- const [base,light,dark,pale]=colors[b.accent];
- const social=b.surface==='social',w=social?1080:1600,h=social?1440:900,t=social?72:76,fg=social?'#222222':'#FFFFFF',muted=social?'#535353':'#E3ECFC';
- const x=social?84:106,c=social?84:106;
- const titleBudget=social?12:(b.image?9:10);
- const summaryBudget=social?28:(b.image?21:24);
- const title=wrap(b.title,titleBudget,social?3:2,'标题');
- const sub=wrap(b.summary,summaryBudget,b.image&&social?3:4,'摘要');
- const markY=social?210:200;
- const ty=markY+135, sy=ty+(title.length-1)*(t+12)+75;
- const bodyY=sy+(sub.length-1)*43+(b.image&&social?412:140);
- const grid=`<defs><radialGradient id="bg"><stop stop-color="${social?'#fff':dark}"/><stop offset="1" stop-color="${social?'#eaeaea':'#0f1220'}"/></radialGradient><linearGradient id="badge" x2="0" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${base}"/></linearGradient><linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf0f4"/></linearGradient><pattern id="ruler" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="${social?'#939393':'#91b5e6'}" stroke-opacity=".14"/></pattern></defs>`;
- const designRight=!social&&!b.image?`<g transform="translate(1110 365)" stroke="#9abbef90" fill="none"><circle r="207"/><circle r="171"/><circle r="113"/><path d="M-205 0h410M0 -205v410M-145 -145l290 290M-145 145l290 -290"/><circle r="47" fill="${base}" stroke="#bfd8ff" stroke-width="3"/><circle r="10" fill="#edf5ff"/></g>`:'';
- const image=b.image?`<image href="${b.image.data}" x="${social?84:875}" y="${social?sy+(sub.length-1)*43+43:220}" width="${social?912:615}" height="${social?290:452}" preserveAspectRatio="xMidYMid meet"/>`:'';
- const facts=b.items.flatMap(i=>wrap(i.title+(i.detail?' · '+i.detail:''),social?30:(b.image?22:26),2,'条目'));
- const useInset= social&&!b.image;
- let panel='';
- if(useInset){
-  let y=Math.max(bodyY-24,sy+sub.length*43+94);
-  for(const [n,i] of b.items.entries()){
-   const label=wrap(i.title,22,1,'条目标题');
-   const detail=i.detail?wrap(i.detail,24,2,'条目说明'):[];
-   const rh=detail.length===2?165:133;
-   panel+=`<g><rect x="84" y="${y}" width="912" height="${rh}" rx="14" fill="url(#porcelain)" stroke="#c5c8cd"/><rect x="104" y="${y+24}" width="66" height="66" rx="14" fill="url(#badge)" stroke="#5980af"/>${svgText([String(n+1).padStart(2,'0')],137,y+67,30,29,'#fff',700,'middle')}${svgText(label,194,y+52,36,34,fg,690)}${svgText(detail,194,y+94,34,28,muted)}</g>`;
-   y+=rh+20;
+ const social=b.surface==='social', layout=b.layout??(social?'editorial':'reveal');
+ const [base,light]=colors[b.accent];
+ const w=social?1080:1600,h=social?1440:900, c=social?84:104;
+ const statement=layout==='statement';
+ const lightGround=social&&!statement;
+ const ink=lightGround?'#252421':'#F8F4EA', muted=lightGround?'#564E47':'#D9CEC0';
+ const baseBg=lightGround?'#EFECE3':statement?(b.accent==='red'?'#321D21':b.accent==='green'?'#192923':'#212737'):'#191A1D';
+ const rule=lightGround?'#A69A8B':'#776B65';
+ const typeHeight=social?80:76;
+ const hasImage=Boolean(b.image);
+ const budget=social?10:(hasImage?9:statement?15:18);
+ let title=wrap(b.title,budget,social?3:2,'标题');
+ if(title.length>1){
+  const split=b.title.match(/^(.+?[，。；：])(.+)$/u);
+  if(split){
+   const a=wrap(split[1],budget,3,'标题');
+   const z=wrap(split[2].trim(),budget,3,'标题');
+   if(a.length===1&&z.length===1)title=[a[0],z[0]];
   }
-  if(y>h-128)throw Error('图卡条目超出版面，请缩短或拆页。');
  }
- const factStep=social?40:32;
- const tyf=h-(b.image?132:100);
- if(!useInset&&bodyY+(facts.length-1)*factStep>tyf-24)throw Error('正文或条目超出版面，请缩短或拆成另一张卡。');
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" lang="zh-CN" role="img" aria-label="${esc(b.title)}">${grid}<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect width="${w}" height="${h}" fill="url(#bg)"/><rect x="${c}" y="86" width="${w-c*2}" height="${h-172}" fill="url(#ruler)" stroke="${social?'#bbb':'#7b90bd'}" stroke-opacity=".5"/><path d="M${c} 150h${w-c*2}" stroke="${social?'#b0b0b0':'#819bd0'}"/>${svgText([b.brand],c,122,29,24,fg,650)}${svgText([b.label],w-c,122,29,24,muted,550,'end')}${designRight}<rect x="${x}" y="${markY-23}" width="68" height="68" rx="16" fill="url(#badge)" stroke="${social?'#486489':'#b5cced'}"/>${svgText([[...b.brand][0]],x+34,markY+25,28,43,'#fff',750,'middle')}${svgText(title,x,ty,t+12,t,fg,680)}${svgText(sub,x,sy,43,30,muted)}${image}${useInset?panel:svgText(facts,x,bodyY,factStep,24,muted,550)}${svgText(wrap(b.source||b.brand,social?38:57,1,'来源'),x,tyf,26,22,muted)}${b.image?svgText(wrap('配图：'+b.image.credit,social?38:57,1,'配图署名'),x,tyf+29,26,20,muted):''}</g></svg>\n`;
+ const summary=wrap(b.summary,social?27:(hasImage?22:37),social?4:3,'摘要');
+ const tx=statement||!social&&!hasImage?w/2:c;
+ const anchor=tx===c?'start':'middle';
+ const ty=social?(statement?340:248):(statement?285:hasImage?280:243);
+ const sy=ty+(title.length-1)*(typeHeight+12)+(social?81:73);
+ const after=sy+(summary.length-1)*42;
+ const defs='<defs><radialGradient id="stage"><stop stop-color="'+(lightGround?'#FAF7EF':statement?baseBg:'#2B2C2E')+'"/><stop offset="1" stop-color="'+baseBg+'"/></radialGradient></defs>';
+ const facts=b.items.flatMap(i=>wrap(i.title+(i.detail?'：'+i.detail:''),social?30:(hasImage?25:41),2,'条目'));
+ const stageY=hasImage&&social?after+58:167;
+ const imgH=social?300:530;
+ const image=hasImage?`<image href="${b.image.data}" x="${social?c:802}" y="${stageY}" width="${social?w-c*2:694}" height="${imgH}" preserveAspectRatio="xMidYMid meet"/>`:'';
+ const listY=hasImage&&social?stageY+imgH+67:social?Math.max(after+100,statement?860:650):Math.max(after+86,hasImage?537:554);
+ const step=social?49:34, footerY=h-92;
+ if(listY+(facts.length-1)*step>footerY-45)throw Error('正文或条目超出版面，请缩短或拆成另一张卡。');
+ const factX=hasImage&&!social?c:lightGround?c:w/2;
+ const factAnchor=factX===c?'start':'middle';
+ const sign=wrap(b.source||b.brand,social?37:55,1,'来源');
+ const edited=lightGround&&!hasImage;
+ const rowBlock=edited?b.items.map((i,n)=>{
+  const y=listY+n*172;
+  const label=wrap(i.title,23,1,'条目标题');
+  const detail=i.detail?wrap(i.detail,23,2,'条目说明'):[];
+  if(y+(detail.length?49+(detail.length-1)*45:0)>footerY-51)throw Error('图卡正文超出版面，请缩短或拆成另一张卡。');
+  return '<path d="M'+c+' '+(y-54)+'h'+(w-2*c)+'" stroke="'+rule+'" stroke-opacity=".46"/>'+svgText(label,c,y,45,35,ink,650)+svgText(detail,c,y+49,45,31,muted);
+ }).join(''):'';
+ const credit=hasImage?svgText(wrap('配图：'+b.image.credit,social?37:55,1,'配图署名'),c,footerY+31,22,21,muted):'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" lang="zh-CN" role="img" aria-label="${esc(b.title)}" data-layout="${layout}">${defs}<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><rect width="${w}" height="${h}" fill="url(#stage)"/><rect x="${c}" y="75" width="27" height="5" fill="${lightGround?base:light}"/>${svgText([b.brand],c,112,29,25,ink,650)}${svgText([b.label],w-c,112,29,22,muted,500,'end')}<path d="M${c} 137h${w-2*c} M${c} ${footerY-34}h${w-2*c}" stroke="${rule}"/>${svgText(title,tx,ty,typeHeight+12,typeHeight,ink,690,anchor)}${svgText(summary,tx,sy,42,30,muted,450,anchor)}${image}${edited?rowBlock:`<path d="M${factAnchor==='start'?factX:(w-46)/2} ${listY-47}h46" stroke="${lightGround?base:light}" stroke-width="3"/>${svgText(facts,factX,listY,step,27,ink,450,factAnchor)}`}${svgText(sign,c,footerY,26,22,muted)}${credit}</g></svg>\n`;
 }

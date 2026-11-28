@@ -14,5 +14,6 @@
     }
   ],
   "label": "产品发布",
-  "source": "DesignTime Studio · 官方产品目录"
+  "source": "DesignTime Studio · 官方产品目录",
+  "layout": "reveal"
 }

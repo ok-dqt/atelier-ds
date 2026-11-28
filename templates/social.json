@@ -5,14 +5,19 @@
   "summary": "第一遍陪着做，第二遍让接手人换一份真实材料，自己走一遍。",
   "items": [
     {
-      "title": "记录基线",
-      "detail": "原来做一次要多久？"
+      "title": "先记下原来怎么做",
+      "detail": "让接手的人完成同一件事，记录耗时和必须手动处理的步骤。"
     },
     {
-      "title": "记录例外",
-      "detail": "哪里还得找开发？"
+      "title": "再换一份材料独立跑",
+      "detail": "不提示按钮和顺序。把还需要开发解释的地方记下来。"
+    },
+    {
+      "title": "最后把例外写进交接",
+      "detail": "哪些可以让工具自动做，哪些必须留给人判断。"
     }
   ],
   "label": "产品工作手记",
-  "source": "DesignTime Studio · 原创排版与文案"
+  "source": "DesignTime Studio · 原创排版与文案",
+  "layout": "editorial"
 }
