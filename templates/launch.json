@@ -1,0 +1,18 @@
+{
+  "surface": "launch",
+  "brand": "DesignTime Studio",
+  "title": "让工具接手重复工作",
+  "summary": "从岗位到简历，把决定权留在自己手上。",
+  "items": [
+    {
+      "title": "JobRadar",
+      "detail": "先看匹配依据"
+    },
+    {
+      "title": "一句话简历",
+      "detail": "再写对得上的经历"
+    }
+  ],
+  "label": "产品发布",
+  "source": "DesignTime Studio · 官方产品目录"
+}

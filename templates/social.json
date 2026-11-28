@@ -1,0 +1,18 @@
+{
+  "surface": "social",
+  "brand": "DesignTime Studio",
+  "title": "做完功能，还要验收交接",
+  "summary": "第一遍陪着做，第二遍让接手人换一份真实材料，自己走一遍。",
+  "items": [
+    {
+      "title": "记录基线",
+      "detail": "原来做一次要多久？"
+    },
+    {
+      "title": "记录例外",
+      "detail": "哪里还得找开发？"
+    }
+  ],
+  "label": "产品工作手记",
+  "source": "DesignTime Studio · 原创排版与文案"
+}

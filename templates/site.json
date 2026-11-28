@@ -1,0 +1,18 @@
+{
+  "surface": "site",
+  "brand": "DesignTime Studio",
+  "title": "把重复的事做成工具",
+  "summary": "查看 DesignTime Studio 的求职工具，再从真实资料开始。",
+  "items": [
+    {
+      "title": "JobRadar",
+      "detail": "查看匹配理由并保存草稿。",
+      "url": "https://jobradar-local-demo.longbonus2.chatgpt.site/"
+    },
+    {
+      "title": "一句话简历",
+      "detail": "按岗位整理简历，保留事实。",
+      "url": "https://resume-with-agent.longbonus2.chatgpt.site/"
+    }
+  ]
+}

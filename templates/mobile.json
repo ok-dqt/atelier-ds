@@ -1,0 +1,23 @@
+{
+  "surface": "mobile",
+  "brand": "DesignTime Studio",
+  "title": "采编偏好",
+  "summary": "以下开关保存在当前浏览器，不改变小红书账号设置。",
+  "items": [
+    {
+      "title": "显示每日摘要",
+      "detail": "查看采编结果",
+      "checked": true
+    },
+    {
+      "title": "显示稿件来源",
+      "detail": "方便回到原文",
+      "checked": true
+    },
+    {
+      "title": "减少提示",
+      "detail": "不打扰当前工作",
+      "checked": false
+    }
+  ]
+}

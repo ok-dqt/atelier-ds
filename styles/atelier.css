@@ -1,7 +1,8 @@
 @import url('./tokens.css');
+@import url('./profiles.css');
 *,*::before,*::after{box-sizing:border-box}
 :root{color-scheme:light}
-body{margin:0;background:var(--at-bg);color:var(--at-ink);font:1rem/var(--at-leading) var(--at-font)}
+body{margin:0;min-height:100dvh;display:flow-root;background:var(--at-page,var(--at-bg));color:var(--at-ink);font:1rem/var(--at-leading) var(--at-font)}
 a{color:var(--at-accent);text-underline-offset:.2em}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--at-focus);outline-offset:3px}
@@ -16,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .at-button,.at-tab{min-height:var(--at-touch);padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(var(--at-surface-raised),var(--at-surface-recessed));box-shadow:var(--at-bevel);cursor:pointer;text-decoration:none;color:var(--at-ink);font-weight:700;transition:box-shadow var(--at-fast) var(--at-ease),background var(--at-fast) var(--at-ease)}
 .at-button:hover,.at-tab:hover{background:var(--at-surface-raised)}
 .at-button:active,.at-tab[aria-selected=true]{box-shadow:var(--at-press);background:var(--at-surface-recessed)}
-.at-button-primary{background:var(--at-accent);border-color:var(--at-accent-hover);color:var(--at-on-accent);box-shadow:inset 0 1px #FFFFFF35,0 1px 2px #30281D30}
+.at-button-primary{background:linear-gradient(var(--at-accent),var(--at-accent-hover));border-color:var(--at-accent-hover);color:var(--at-on-accent);box-shadow:inset 0 1px #FFFFFF35,0 1px 2px #30281D30}
 .at-button-primary:hover,.at-button-primary:active{background:var(--at-accent-hover)}
 .at-button:disabled,.at-button[aria-disabled=true]{background:var(--at-surface-recessed);color:var(--at-muted);cursor:not-allowed;box-shadow:none}
 .at-input{min-height:var(--at-touch);display:block;width:100%;background:var(--at-surface-raised);padding:8px 12px;box-shadow:var(--at-press)}

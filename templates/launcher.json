@@ -1,0 +1,25 @@
+{
+  "surface": "launcher",
+  "brand": "DesignTime Studio",
+  "title": "我的工具桌面",
+  "summary": "用九宫格或十六宫格打开已上线的工具；材质切换不改变入口。",
+  "items": [
+    {
+      "title": "产品目录",
+      "detail": "DesignTime Studio",
+      "url": "https://designtime-products.longbonus2.chatgpt.site/"
+    },
+    {
+      "title": "JobRadar",
+      "detail": "职位匹配示例",
+      "url": "https://jobradar-local-demo.longbonus2.chatgpt.site/"
+    },
+    {
+      "title": "一句话简历",
+      "detail": "简历编辑",
+      "url": "https://resume-with-agent.longbonus2.chatgpt.site/"
+    }
+  ],
+  "grid": 3,
+  "theme": "classic"
+}

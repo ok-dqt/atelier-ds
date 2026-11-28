@@ -1,0 +1,23 @@
+{
+  "surface": "operations",
+  "brand": "DesignTime Studio",
+  "title": "产品上线清单",
+  "summary": "勾选状态保存在当前浏览器，也可以另存 PDF 作为交付记录。",
+  "items": [
+    {
+      "title": "产品入口",
+      "detail": "确认线上路径和可访问性",
+      "url": "https://designtime-products.longbonus2.chatgpt.site/"
+    },
+    {
+      "title": "示例数据",
+      "detail": "检查没有使用用户真实数据",
+      "url": "https://jobradar-local-demo.longbonus2.chatgpt.site/"
+    },
+    {
+      "title": "可编辑稿",
+      "detail": "验证文字、导出和回到页面的路径",
+      "url": "https://resume-with-agent.longbonus2.chatgpt.site/"
+    }
+  ]
+}

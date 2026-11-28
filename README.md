@@ -1,38 +1,33 @@
-# Atelier DS
+# Atelier DS 0.2.0
 
-**给 Agent，也给一个人经营工作室时会做的各种视觉交付。**
+一套基于 Smartisan OS 功能官网、R2 系统组件和 Launcher 视觉结构对照的 **独立** Agent Design System。不是「加点暖色和投影」，也不声称是官方完整主题。组件、字体回退、社会化图卡与工具桌面按照不同参考分层；没有分发原厂 APK、图标、字体或其他内容。
 
-Atelier DS 是 DesignTime Studio 的独立设计系统。它从 Smartisan 的材料感、字级和实物控制反馈获得启发，但不复刻某款系统皮肤。共享同一组瓷白、暖灰、墨色、朱红与语义变量；移动端、桌面工具、网站、发布视觉、社媒和经营文档采用不同的信息结构。
+## 开始用，不用先画 Demo
 
-## 一句话给 Agent
+> 在当前项目执行 `npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.2.0.tgz -- atelier-ds init`，读 `.agents/skills/atelier-ds/SKILL.md`。用我的真实材料写一份 brief，经 check 后 compose，按同类官方页面做视觉验收。
 
-**现在可用：从产品目录的公开归档安装，无需 npm 登录。**
-
-> 在当前项目运行 `npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.1.0.tgz -- atelier-ds init`，读 `.agents/skills/atelier-ds/SKILL.md` 并按验收清单构建设计。
-
-[产品目录](https://designtime-products.longbonus2.chatgpt.site/#products) · [交互示例](https://designtime-products.longbonus2.chatgpt.site/atelier.html) · [0.1.0 公开归档](https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.1.0.tgz)
-
-**npm Registry 尚未发布。** 下面的 npm 命名空间命令须等发布后才可用；要立即运行其余子命令，在上面的归档命令中将 `init` 换成对应子命令。
-
-> 用 Atelier DS 改造当前项目：先运行 `npx --yes @designtime.baihe/atelier-ds@0.1.0 init`，读 `.agents/skills/atelier-ds/SKILL.md` 和本次场景的参考；先做一个我能打开的示例，保留原有功能，再按清单验收。
-
-需要 Node.js 20+ 以及能执行命令的 Agent。安装只写当前项目，不改全局设置；Agent 不自动发现时，要求其直接读取上述文件。不会覆盖非空 Skill 目录。
+这是公开 npm 格式归档的一句话安装，不代表 npm Registry 已发布。Node 20+，无第三方运行依赖。在项目内安装，不改用户全局配置；已装旧版时可用 `init --dir .agents/skills/atelier-ds-v2` 指定空目录。也可下载发布包离线运行。
 
 ```bash
-npx --yes @designtime.baihe/atelier-ds@0.1.0 doctor
-npx --yes @designtime.baihe/atelier-ds@0.1.0 list
-npx --yes @designtime.baihe/atelier-ds@0.1.0 render all --out atelier-demo
-npx --yes @designtime.baihe/atelier-ds@0.1.0 render social --out atelier-social --title '一条流程跑两遍' --subtitle '先梳理，再独立验收。'
+# 使用已拿到的包时
+npx --yes --package=./atelier-ds-0.2.0.tgz -- atelier-ds scaffold social --out my-brief
+# 编辑 my-brief/brief.json，换上真实文案、链接和有权使用的配图
+npx --yes --package=./atelier-ds-0.2.0.tgz -- atelier-ds check my-brief/brief.json
+npx --yes --package=./atelier-ds-0.2.0.tgz -- atelier-ds compose my-brief/brief.json --out out
 ```
 
-打开示例目录里的 `index.html`。桌面、移动、网站可交互，发布卡和社媒卡为离线 HTML 画布，经营清单可用浏览器打印。社媒原图要自行换成有权使用的图片，导出 PNG/JPG 需浏览器或设计工具；CLI 不上传、不发布、不做全局安装。示例含虚构内容，非产品实测数据。
+直接打开 `out/index.html` 或用自己的静态托管。发布卡和小红书稿输出可编辑 `artwork.svg`，页面里可导出 PNG；运营清单支持浏览器本地存储和打印。Web 产物没有联网依赖，普通导航链接明确指向你给出的 HTTPS 地址。
 
-## 设计系统内容
+## 七类载体
 
-- **Foundation**：[`tokens.json`](src/tokens.json) 是唯一语义变量源；`npm run build` 生成 CSS。
-- **Web primitives**：`@designtime.baihe/atelier-ds/tokens.css` 和 `@designtime.baihe/atelier-ds/atelier.css`，在支持 CSS 导入的打包器中引用，或复制二者到同一目录作为独立样式。
-- **场景与验收**：[基础规则](skill/references/foundations.md)、[六类场景](skill/references/surfaces.md)、[验收清单](skill/references/qa.md)、[项目路线图](docs/ROADMAP.md)。
-- **运行方式**：无第三方运行依赖；CLI 禁止越出工作目录，也不覆盖已有文件。也可将 Skill 目录作为普通文档使用。
-- **兼容范围**：首版交付 Web 模板、CSS 和可跨平台映射的 token，不包含原生 SwiftUI/Flutter/Figma 插件或自动社媒发布。
+- **mobile**：48px 居中标题栏、60px 分组偏好行、可还原的设置。
+- **launcher**：九／十六宫格、原创分格图标，经典／白雾／石墨三材质，点击打开真实项目入口。
+- **desktop**：TNT 工作空间的职责组织，导航、状态筛选和资料入口。
+- **site**：OS 浅色功能页的短标题和实物焦点，不复制原厂画面。
+- **launch**：1600×900 深靛产品发布图。
+- **social**：1080×1440 中文图卡；允许自有或取得许可的 PNG/JPEG，必须附署名。
+- **operations**：可持久化的经营清单、打印和原文入口。
 
-开发验证：`npm run build && npm test`。授权与来源见 [NOTICE](NOTICE.md)；原创代码和文档采用 [MIT](LICENSE)。
+`render all` 仅作低成本浏览。真正项目使用 `scaffold → check → compose` 或直接消费 `src/tokens.json`、`styles/atelier.css` 及分场景 profile，保留已有功能。 [来源对照](skill/references/source-map.md) · [验收清单](skill/references/qa.md) · [授权边界](NOTICE.md)。
+
+`npm test` 可重试全部构建检查。首版视觉冻结后，0.2.0 是一次重做，不保证旧颜色、字级和 CSS 边界在不改动的情况下像素一致；原生 iOS/Android 仅消费设计变量，不包含原厂运行时。

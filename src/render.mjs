@@ -7,6 +7,7 @@ export const templates={
  site:{label:'个人／产品站',title:'把重复的事做成工具。',subtitle:'一个小工作室，做装得下日常工作的工具。'},
  launch:{label:'发布与营销',title:'工作有章法。',subtitle:'从一张清单开始，把项目交到下一位手上。'},
  social:{label:'社媒与小红书',title:'一个流程，至少跑两次。',subtitle:'第一遍梳理步骤，第二遍验证接手人能否独立完成。'},
+ launcher:{label:'应用桌面',title:'工具桌面',subtitle:'在网格里组织常用工具，不需要从长菜单里找。'},
  operations:{label:'OPC 运营文件',title:'上线检查单',subtitle:'把负责人、状态和验收条件写清楚。'}
 };
 const menu=()=>Object.entries(templates).map(([k,v])=>`<li><a href="./${k}.html">${v.label}</a></li>`).join('');
@@ -17,7 +18,7 @@ const heading=(label,title,sub)=>`<p class="at-kicker">${label}</p><h1 class="at
 const scripts=`<script src="./interactions.js" defer></script>`;
 const frame=(title,key,body)=>`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${title} · Atelier DS</title><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./examples.css">${scripts}</head>
-<body><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 0.1.0</span>':'<a href="./index.html">全部示例</a>'}</header>${body}</main></body></html>\n`;
+<body data-at-profile="${key==='index'?'site':key}"><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 0.2.0</span>':'<a href="./index.html">全部示例</a>'}</header>${body}</main></body></html>\n`;
 export function render(key, {title,subtitle}={}){
  if(key==='index')return frame('设计示例','index',`<section class="at-hero"><div>${heading('DesignTime Studio','有质感的工作界面','一套设计语言，六个可以直接打开的场景。')}`+
  `<ul class="at-catalog" aria-label="场景">${menu()}</ul></div>${art}</section>`);
@@ -30,6 +31,7 @@ export function render(key, {title,subtitle}={}){
  site:()=>`<section class="at-hero"><div>${h}<a class="at-button at-button-primary" href="#tools">看工具</a></div>${art}</section><hr class="at-divider"><section class="at-grid" id="tools" aria-label="产品"><article class="at-panel"><h2>工作台</h2><p>集中查看待办和验收。</p>${button('使用说明','site-help')}</article><article class="at-panel"><h2>运营模板</h2><p>从一份清单开始协作。</p><a class="at-button" href="./operations.html">查看示例</a></article></section>${dialog('site-help','工作台使用说明','打开示例后，选择待处理任务，核对状态和负责人的下一步。')}`,
  launch:()=>`<article class="at-canvas"><p class="at-kicker">DESIGNTIME STUDIO / 发布卡</p><div><h1 class="at-heading">${t}</h1><p class="at-intro">${s}</p></div><strong>组织一件事，不只展示一件事。</strong></article><p class="at-no-print">画布：1600 × 900，网页中等比预览。</p>`,
  social:()=>`<article class="at-social"><p class="at-kicker">工作手记 / 01</p><div><h1 class="at-heading">${t}</h1><p>${s}</p></div>${art}<p class="at-muted">Atelier DS · 原创示意</p></article><p class="at-no-print">画布：1080 × 1440，网页中等比预览。中间示意图可替换为有权使用的原图。</p>`,
+ launcher:()=>`<div class="at-phone">${h}<section class="at-launchtile-grid"><a class="at-launch-link" href="./mobile.html"><span class="at-launch-glyph" data-tone="0">设</span><small>设置</small></a><a class="at-launch-link" href="./desktop.html"><span class="at-launch-glyph" data-tone="1">台</span><small>工作台</small></a><a class="at-launch-link" href="./site.html"><span class="at-launch-glyph" data-tone="2">站</span><small>网站</small></a></section></div>`,
  operations:()=>`<article class="at-doc">${h}<div class="at-ops"><div class="at-panel"><b>负责人</b><p>项目主理人</p></div><div class="at-panel"><b>状态</b><p>待验收</p></div><div class="at-panel"><b>修订</b><p>v0.1 示例</p></div></div><h2>验收事项</h2><table class="at-table"><thead><tr><th scope="col">事项</th><th scope="col">通过条件</th></tr></thead><tbody><tr><td>内容</td><td>核对原始依据和使用许可</td></tr><tr><td>可访问性</td><td>键盘、焦点及窄屏检查通过</td></tr><tr><td>交接</td><td>接手人能用新样例独立完成</td></tr></tbody></table><p><button type="button" class="at-button at-no-print" data-print>打印／另存为 PDF</button></p></article>`
  };
  return frame(t,key,variants[key]());

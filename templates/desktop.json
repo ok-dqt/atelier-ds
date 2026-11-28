@@ -1,0 +1,26 @@
+{
+  "surface": "desktop",
+  "brand": "DesignTime Studio",
+  "title": "产品交付工作台",
+  "summary": "按交付状态找入口。以下是可打开的 DesignTime Studio 产品及其入口，不连接个人数据。",
+  "items": [
+    {
+      "title": "JobRadar",
+      "detail": "用示例岗位体验匹配。",
+      "url": "https://jobradar-local-demo.longbonus2.chatgpt.site/",
+      "status": "done"
+    },
+    {
+      "title": "一句话简历",
+      "detail": "进入简历编辑页面。",
+      "url": "https://resume-with-agent.longbonus2.chatgpt.site/",
+      "status": "done"
+    },
+    {
+      "title": "产品目录",
+      "detail": "核对每个产品在窄屏上的详情布局。",
+      "url": "https://designtime-products.longbonus2.chatgpt.site/",
+      "status": "todo"
+    }
+  ]
+}

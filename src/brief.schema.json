@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atelier DS project brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "surface",
+    "title",
+    "summary",
+    "items"
+  ],
+  "properties": {
+    "surface": {
+      "enum": [
+        "mobile",
+        "desktop",
+        "site",
+        "launch",
+        "social",
+        "operations",
+        "launcher"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 25
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "accent": {
+      "enum": [
+        "blue",
+        "red",
+        "green"
+      ]
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "alt",
+        "credit",
+        "rights"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rights": {
+          "enum": [
+            "own",
+            "licensed",
+            "permission"
+          ]
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 150
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 300
+          },
+          "checked": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "todo",
+              "doing",
+              "done"
+            ]
+          }
+        }
+      }
+    },
+    "grid": {
+      "enum": [
+        3,
+        4
+      ]
+    },
+    "theme": {
+      "enum": [
+        "classic",
+        "mist",
+        "graphite"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "enum": [
+              "launch",
+              "social"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "enum": [
+              "mobile",
+              "desktop",
+              "operations",
+              "launcher"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "image"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "enum": [
+              "mobile",
+              "desktop",
+              "site",
+              "operations"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "maxItems": 8
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "surface": {
+            "const": "launcher"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "required": [
+                "title",
+                "url"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "grid"
+              ]
+            },
+            {
+              "required": [
+                "theme"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
