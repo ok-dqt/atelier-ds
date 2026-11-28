@@ -6,6 +6,14 @@ Atelier DS 是 DesignTime Studio 的独立设计系统。它从 Smartisan 的材
 
 ## 一句话给 Agent
 
+**现在可用：从产品目录的公开归档安装，无需 npm 登录。**
+
+> 在当前项目运行 `npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.1.0.tgz -- atelier-ds init`，读 `.agents/skills/atelier-ds/SKILL.md` 并按验收清单构建设计。
+
+[产品目录](https://designtime-products.longbonus2.chatgpt.site/#products) · [交互示例](https://designtime-products.longbonus2.chatgpt.site/atelier.html) · [0.1.0 公开归档](https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.1.0.tgz)
+
+**npm Registry 尚未发布。** 下面的 npm 命名空间命令须等发布后才可用；要立即运行其余子命令，在上面的归档命令中将 `init` 换成对应子命令。
+
 > 用 Atelier DS 改造当前项目：先运行 `npx --yes @designtime.baihe/atelier-ds@0.1.0 init`，读 `.agents/skills/atelier-ds/SKILL.md` 和本次场景的参考；先做一个我能打开的示例，保留原有功能，再按清单验收。
 
 需要 Node.js 20+ 以及能执行命令的 Agent。安装只写当前项目，不改全局设置；Agent 不自动发现时，要求其直接读取上述文件。不会覆盖非空 Skill 目录。
