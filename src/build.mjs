@@ -1,3 +1,4 @@
+import {allComponents} from './components.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 const dir = new URL('../', import.meta.url);
 const t = JSON.parse(await readFile(new URL('src/tokens.json',dir),'utf8'));
@@ -13,3 +14,5 @@ const css=[
  `@media print {\n${block('.at-ops-doc,.at-doc','light',light)}\n}`,
 ].join('\n')+'\n';
 await writeFile(new URL('styles/tokens.css',dir),css);
+
+await writeFile(new URL('src/components.json',dir),JSON.stringify(allComponents,null,2)+'\n');

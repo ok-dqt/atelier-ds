@@ -16,7 +16,7 @@ test('installation is project-scoped and refuses overwrite',withTemp(async d=>{
  assert.equal(run(d,'init').status,0);
  const base=join(d,'.agents/skills/atelier-ds');
  assert.match(await readFile(join(base,'SKILL.md'),'utf8'),/^---\nname: atelier-ds/);
- assert.equal((await readdir(join(base,'references'))).length,7);
+ assert.equal((await readdir(join(base,'references'))).length,8);
  assert.equal(run(d,'init').status,1);
 }));
 test('path and symlink escape rejected',withTemp(async d=>{
@@ -197,3 +197,16 @@ test('product briefs reject unsafe routes and escape user-supplied text',async()
  for(const href of ['javascript:alert(1)','//wrong.com/x','/a/../b','https://u:p@host.test/'])assert.throws(()=>validateProduct({...sample,primary:{...sample.primary,href}}));
  assert.match(productPage({...sample,heading:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
+
+test('component handbook exports 34 uniquely addressed examples with an agent-readable registry',withTemp(async d=>{
+ const x=run(d,'kit','--out','book');
+ assert.equal(x.status,0,x.stderr);
+ const manifest=JSON.parse(await readFile(join(d,'book/components.json'),'utf8'));
+ assert.equal(manifest.length,34);assert.equal(new Set(manifest.map(i=>i.id)).size,34);
+ const html=await readFile(join(d,'book/index.html'),'utf8');
+ for(const i of manifest){assert(i.states.length>=2);assert(i.keyboard);assert(html.includes('id="'+i.id+'"'));assert(html.includes(esc(i.markup)));}
+ await readFile(join(d,'book/components.css'));await readFile(join(d,'book/components.js'));await readFile(join(d,'book/objects/atelier.svg'));
+ assert.equal(run(d,'kit','--out','book').status,1);
+ assert.equal(run(d,'init').status,0);
+ await readFile(join(d,'.agents/skills/atelier-ds/components.json'));
+}));

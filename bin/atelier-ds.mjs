@@ -2,6 +2,7 @@
 import {access,lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {resolve,join,relative,isAbsolute,sep} from 'node:path';
 import {render,templates} from '../src/render.mjs';
+import {kitHtml} from '../src/components.mjs';
 import {productPage} from '../src/product.mjs';
 import {loadBrief,composeHtml,composeSvg} from '../src/compose.mjs';
 const root = new URL('../',import.meta.url);
@@ -46,9 +47,9 @@ async function install(){
  const parsed=parse(args,['--dir']);
  const base=await safePath(parsed['--dir']??'.agents/skills/atelier-ds');
  if(await exists(base)&& (await readdir(base)).length)throw new Error('目标 Skill 目录不是空目录，未覆盖。');
- const names=['foundations','surfaces','qa','source-map','brand','material','product-detail'];
+ const names=['foundations','surfaces','qa','source-map','brand','material','product-detail','components'];
  const refs=await Promise.all(names.map(async n=>[n+'.md',await bundled('skill/references/'+n+'.md')]));
- const files=await Promise.all([['SKILL.md','skill/SKILL.md'],['tokens.json','src/tokens.json'],['tokens.css','styles/tokens.css'],['atelier.css','styles/atelier.css'],['profiles.css','styles/profiles.css'],['appearance.js','styles/appearance.js'],['appearance.css','styles/appearance.css'],['product-detail.css','styles/product-detail.css'],['product-example.json','examples/jobradar.json'],['brief.schema.json','src/brief.schema.json']].map(async ([n,p])=>[n,await bundled(p)]));
+ const files=await Promise.all([['SKILL.md','skill/SKILL.md'],['tokens.json','src/tokens.json'],['tokens.css','styles/tokens.css'],['atelier.css','styles/atelier.css'],['profiles.css','styles/profiles.css'],['appearance.js','styles/appearance.js'],['appearance.css','styles/appearance.css'],['product-detail.css','styles/product-detail.css'],['product-example.json','examples/jobradar.json'],['components.json','src/components.json'],['components.css','styles/components.css'],['components.js','styles/components.js'],['brief.schema.json','src/brief.schema.json']].map(async ([n,p])=>[n,await bundled(p)]));
  await writeGroup(base,files);
  await writeGroup(join(base,'references'),refs);
  await writeGroup(join(base,'objects'),await Promise.all(['jobradar','resume','atelier'].map(async n=>[n+'.svg',await bundled('assets/objects/'+n+'.svg')])));
@@ -83,6 +84,15 @@ async function compose(check=false){
  await writeGroup(dir,files);
  console.log(relative(process.cwd(),join(dir,'index.html')));
 }
+async function kit(){
+ const parsed=parse(args,['--out']);
+ const dir=await safePath(parsed['--out']??'atelier-kit');
+ const files=[['index.html',kitHtml()],['components.json',await bundled('src/components.json')],['tokens.json',await bundled('src/tokens.json')]];
+ for(const f of ['tokens.css','atelier.css','profiles.css','appearance.css','appearance.js','components.css','components.js'])files.push([f,await bundled('styles/'+f)]);
+ await writeGroup(dir,files);
+ await writeGroup(join(dir,'objects'),await Promise.all(['jobradar','resume','atelier'].map(async n=>[n+'.svg',await bundled('assets/objects/'+n+'.svg')])));
+ console.log(relative(process.cwd(),join(dir,'index.html')));
+}
 async function product(){
  const filename=args[0];
  if(!filename||filename.startsWith('--')||isAbsolute(filename))throw Error('请输入项目内的产品 brief JSON。');
@@ -109,7 +119,7 @@ async function scaffold(){
  console.log(relative(process.cwd(),join(dir,'brief.json')));
 }
 try{
- if(cmd==='help'||cmd==='--help'||cmd==='-h')console.log('Atelier DS '+version+'\n  doctor [--json]\n  init [--dir .agents/skills/atelier-ds]\n  list [--json]\n  scaffold <surface> [--out atelier-brief]\n  product <brief.json> [--out product-detail] [--catalog /]\n  check <brief.json>\n  compose <brief.json> [--out atelier-output]\n  render [all|mobile|desktop|site|launch|social|operations|launcher] [--out atelier-demo] [--title TEXT] [--subtitle TEXT]');
+ if(cmd==='help'||cmd==='--help'||cmd==='-h')console.log('Atelier DS '+version+'\n  doctor [--json]\n  init [--dir .agents/skills/atelier-ds]\n  list [--json]\n  scaffold <surface> [--out atelier-brief]\n  kit [--out atelier-kit]\n  product <brief.json> [--out product-detail] [--catalog /]\n  check <brief.json>\n  compose <brief.json> [--out atelier-output]\n  render [all|mobile|desktop|site|launch|social|operations|launcher] [--out atelier-demo] [--title TEXT] [--subtitle TEXT]');
  else if(cmd==='--version')console.log(version);
  else if(cmd==='doctor'){
   const json=parse(args,['--json'])['--json'];
@@ -123,6 +133,7 @@ try{
  }else if(!nodeOk)throw new Error('需要 Node 20 或更高版本。');
  else if(cmd==='init')await install();
  else if(cmd==='render')await output();
+ else if(cmd==='kit')await kit();
  else if(cmd==='product')await product();
  else if(cmd==='scaffold')await scaffold();
  else if(cmd==='check')await compose(true);

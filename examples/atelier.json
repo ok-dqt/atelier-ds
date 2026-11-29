@@ -34,8 +34,8 @@
   ],
   "secondary": {
     "label": "下载工具包",
-    "href": "/downloads/atelier-ds-0.5.0.tgz"
+    "href": "/downloads/atelier-ds-0.6.0.tgz"
   },
   "note": "工具包从本站安装，不代表已发布到 npm Registry。",
-  "command": "npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.5.0.tgz -- atelier-ds init"
+  "command": "npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.6.0.tgz -- atelier-ds init"
 }
