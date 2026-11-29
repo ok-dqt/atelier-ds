@@ -1,6 +1,6 @@
 {
   "name": "@designtime.baihe/atelier-ds",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "有质感的全域设计系统，给 Agent 的工作流、设计变量和可运行模板。",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,12 @@
     "./skill": "./skill/SKILL.md",
     "./package.json": "./package.json",
     "./profiles.css": "./styles/profiles.css",
-    "./schema": "./src/brief.schema.json"
+    "./schema": "./src/brief.schema.json",
+    "./appearance.js": "./styles/appearance.js",
+    "./appearance.css": "./styles/appearance.css",
+    "./objects/*": "./assets/objects/*",
+    "./product": "./src/product.mjs",
+    "./product-detail.css": "./styles/product-detail.css"
   },
   "files": [
     "bin",
@@ -41,7 +46,9 @@
     "docs",
     "README.md",
     "LICENSE",
-    "NOTICE.md"
+    "NOTICE.md",
+    "assets",
+    "examples"
   ],
   "scripts": {
     "build": "node src/build.mjs",

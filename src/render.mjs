@@ -1,3 +1,4 @@
+import {appearance,version} from './appearance.mjs';
 const escapeMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 export const esc = val => String(val).replace(/[&<>"']/g,c=>escapeMap[c]);
 const art = `<div class="at-artwork"><svg viewBox="0 0 320 190" role="img" aria-label="原创绘图：一块带旋钮和指示灯的工作台面板" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="30" width="270" height="130" rx="12" fill="var(--at-surface-recessed)" stroke="var(--at-hardware-rim)" stroke-width="2"/><rect x="42" y="47" width="164" height="96" rx="6" fill="var(--at-surface-raised)" stroke="var(--at-strong-border)"/><path d="M62 117l24-13 21 5 20-31 20 12 31-17" fill="none" stroke="var(--at-link)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="251" cy="95" r="24" fill="var(--at-surface)" stroke="var(--at-hardware-rim)" stroke-width="2"/><path d="M241 85l10 10" stroke="var(--at-ink)" stroke-width="3" stroke-linecap="round"/><circle cx="251" cy="130" r="4" fill="var(--at-link)"/></svg></div>`;
@@ -17,10 +18,10 @@ const button=(label,id)=>`<button type="button" class="at-button at-button-prima
 const heading=(label,title,sub)=>`<p class="at-kicker">${label}</p><h1 class="at-heading">${title}</h1><p class="at-intro at-muted">${sub}</p>`;
 const scripts=`<script src="./interactions.js" defer></script>`;
 const frame=(title,key,body)=>`<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${title} · Atelier DS</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./examples.css">${scripts}</head>
-<body data-at-profile="${key==='index'?'site':key}"><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 0.4.0</span>':'<a href="./index.html">全部示例</a>'}</header>${body}</main></body></html>\n`;
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${title} · Atelier DS</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./examples.css"><link rel="stylesheet" href="./appearance.css">${scripts}</head>
+<body data-at-profile="${key==='index'?'site':key}"><main class="at-frame"><header class="at-head at-no-print"><strong>ATELIER DS</strong>${key==='index'?'<span class="at-pill">设计系统 '+version+'</span>':'<a href="./index.html">全部示例</a>'}${appearance()}</header>${body}</main></body></html>\n`;
 export function render(key, {title,subtitle}={}){
- if(key==='index')return frame('设计示例','index',`<section class="at-hero"><div>${heading('DesignTime Studio','有质感的工作界面','一套设计语言，六个可以直接打开的场景。')}`+
+ if(key==='index')return frame('设计示例','index',`<section class="at-hero"><div>${heading('DesignTime Studio','有质感的工作界面','一套设计语言，七个可以直接打开的场景。')}`+
  `<ul class="at-catalog" aria-label="场景">${menu()}</ul></div>${art}</section>`);
  if(!Object.hasOwn(templates,key))throw new Error('未知模板：'+key);
  const base=templates[key], t=esc(title??base.title), s=esc(subtitle??base.subtitle);

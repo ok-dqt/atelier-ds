@@ -27,3 +27,5 @@
 .at-output{font-weight:600;margin-top:12px}
 @media(max-width:680px){.at-hero,.at-pane,.at-ops{grid-template-columns:1fr}.at-artwork{min-height:12rem}.at-canvas{aspect-ratio:auto;min-height:18rem}.at-frame{padding:16px 0}}
 @media print{body{background:#fff;color:#000}.at-frame{width:100%;padding:0}.at-no-print{display:none!important}.at-panel,.at-social{box-shadow:none;break-inside:avoid}.at-social,.at-canvas{print-color-adjust:exact;-webkit-print-color-adjust:exact}.at-canvas{aspect-ratio:16/9}.at-doc{max-width:none}}
+
+.at-head{flex-wrap:wrap;gap:10px}

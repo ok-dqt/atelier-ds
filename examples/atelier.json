@@ -1,0 +1,41 @@
+{
+  "name": "Atelier DS",
+  "category": "Agent 设计系统",
+  "heading": "给 Agent 一套拿得走的设计规则。",
+  "summary": "用同一套白与石墨配色、控件和材质规则，做出能直接使用的界面与传播物料。",
+  "object": "atelier",
+  "primary": {
+    "label": "查看设计系统指南",
+    "href": "/atelier.html"
+  },
+  "overview": [
+    {
+      "title": "站点与产品页",
+      "body": "从产品目录进入独立详情；页面共享颜色、外观切换和物件图标。"
+    },
+    {
+      "title": "界面与运营物料",
+      "body": "涵盖移动端、桌面、应用桌面、发布物料、社媒图卡与运营文档。"
+    },
+    {
+      "title": "交给自己的 Agent",
+      "body": "把设计规范与模板装到当前项目，保留自己的技术栈和内容。"
+    }
+  ],
+  "steps": [
+    {
+      "title": "先看指南示例",
+      "body": "挑一个与你的项目最接近的场景。"
+    },
+    {
+      "title": "在当前项目安装",
+      "body": "把命令交给 Agent 或 Node.js 20+ 终端，读取项目内 Skill 后替换成真实内容。"
+    }
+  ],
+  "secondary": {
+    "label": "下载工具包",
+    "href": "/downloads/atelier-ds-0.5.0.tgz"
+  },
+  "note": "工具包从本站安装，不代表已发布到 npm Registry。",
+  "command": "npx --yes --package=https://designtime-products.longbonus2.chatgpt.site/downloads/atelier-ds-0.5.0.tgz -- atelier-ds init"
+}

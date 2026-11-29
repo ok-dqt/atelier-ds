@@ -1,0 +1,14 @@
+/* A physical recessed track. State has a silhouette and a label, not just a hue. */
+.at-appearance{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;align-items:center;padding:2px;gap:2px;max-width:100%;color:var(--at-muted);background:var(--at-segment-track);border:1px solid var(--at-segment-edge);border-radius:7px;box-shadow:none}
+.at-appearance button{min-height:44px;min-width:60px;border:1px solid transparent;border-radius:6px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--at-muted);font:inherit;font-size:.875rem;white-space:nowrap;cursor:pointer}
+.at-appearance button:hover{background:var(--at-hover-surface);color:var(--at-ink)}
+.at-appearance button[aria-pressed="true"]{border-color:var(--at-segment-edge);background:var(--at-segment-face);color:var(--at-segment-active);font-weight:660;box-shadow:0 1px 2px #00000012}
+.at-appearance button:focus-visible{outline:2px solid var(--at-focus);outline-offset:1px;z-index:1}
+.at-appearance button:active{box-shadow:var(--at-press)}
+.at-appearance i{display:block;flex:none;width:12px;height:12px;box-sizing:border-box}
+.at-sun{border:1.25px solid currentColor;border-radius:50%;transform:scale(.72);box-shadow:0 -7px 0 -5px currentColor,0 7px 0 -5px currentColor,7px 0 0 -5px currentColor,-7px 0 0 -5px currentColor}
+.at-moon{border-radius:50%;box-shadow:inset 4px -2px 0 0 currentColor;transform:rotate(-15deg)}
+.at-object-icon{display:block;width:var(--at-object-size,66px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2.5px 1.3px var(--at-object-edge))}
+.at-modebar{width:min(100% - 32px,76rem);margin:12px auto 0;display:flex;justify-content:flex-end}
+@media(max-width:380px){.at-appearance button{min-width:50px;padding-inline:7px;gap:4px}}
+@media print{.at-appearance,.at-modebar{display:none!important}}

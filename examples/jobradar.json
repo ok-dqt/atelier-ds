@@ -1,0 +1,41 @@
+{
+  "name": "JobRadar",
+  "category": "求职工具",
+  "heading": "先看哪里匹配，再决定投不投。",
+  "summary": "把岗位和经历放在一起看。先用样例看懂匹配依据，再决定要不要在自己的电脑上试。",
+  "object": "jobradar",
+  "primary": {
+    "label": "打开在线演示",
+    "href": "https://jobradar-local-demo.longbonus2.chatgpt.site/"
+  },
+  "overview": [
+    {
+      "title": "看岗位清单",
+      "body": "用演示数据了解岗位怎么归类和排进优先级。"
+    },
+    {
+      "title": "看匹配依据",
+      "body": "不只看分数：同时看为什么匹配、哪里还需要核实。"
+    },
+    {
+      "title": "自己做决定",
+      "body": "先筛选，投不投由你判断。"
+    }
+  ],
+  "steps": [
+    {
+      "title": "打开在线演示",
+      "body": "用示例岗位走一遍筛选和对照。"
+    },
+    {
+      "title": "在本机运行",
+      "body": "把命令交给你的 Agent，或在 Node.js 22 及以上的终端里运行。"
+    }
+  ],
+  "secondary": {
+    "label": "查看 npm 安装说明",
+    "href": "https://www.npmjs.com/package/@designtime.baihe/jobradar"
+  },
+  "note": "在线演示使用示例数据，不代表平台实时岗位，也不会替你投递。",
+  "command": "npx @designtime.baihe/jobradar@0.3.0 demo"
+}

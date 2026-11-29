@@ -1,22 +1,29 @@
 (() => {
  'use strict';
- const key='atelier-appearance';
- const modes=['light','dark'];
- const root=document.documentElement;
- function apply(mode){
-  if(modes.includes(mode))root.dataset.atMode=mode;
-  else delete root.dataset.atMode;
+ const key='atelier-appearance', root=document.documentElement;
+ const supported=mode=>mode==='light'||mode==='dark';
+ let current=root.dataset.atMode;
+ if(!supported(current)){
+   try{current=localStorage.getItem(key)}catch{}
  }
- try{const saved=localStorage.getItem(key);if(modes.includes(saved)&&!root.hasAttribute('data-at-mode'))apply(saved)}catch{}
+ if(!supported(current))current='light';
+ const apply=mode=>{
+   current=mode;
+   root.dataset.atMode=mode;
+   for(const control of document.querySelectorAll('[data-at-set-mode]'))
+      control.setAttribute('aria-pressed',String(control.dataset.atSetMode===mode));
+ };
+ root.dataset.atMode=current;
  document.addEventListener('DOMContentLoaded',()=>{
-  const control=document.querySelector('[data-appearance]');
-  if(!control)return;
-  control.value=root.dataset.atMode||'auto';
-  control.hidden=false;
-  control.addEventListener('change',()=>{
-   const mode=control.value;
-   apply(mode);
-   try{if(modes.includes(mode))localStorage.setItem(key,mode);else localStorage.removeItem(key)}catch{}
-  });
+   apply(current);
+   for(const control of document.querySelectorAll('[data-at-set-mode]')){
+     control.addEventListener('click',()=>{
+       const mode=control.dataset.atSetMode;
+       if(!supported(mode))return;
+       apply(mode);
+       try{localStorage.setItem(key,mode)}catch{}
+     });
+   }
+   window.addEventListener('storage',event=>{if(event.key===key&&supported(event.newValue))apply(event.newValue)});
  });
 })();

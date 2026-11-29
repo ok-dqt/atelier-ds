@@ -16,7 +16,7 @@ test('installation is project-scoped and refuses overwrite',withTemp(async d=>{
  assert.equal(run(d,'init').status,0);
  const base=join(d,'.agents/skills/atelier-ds');
  assert.match(await readFile(join(base,'SKILL.md'),'utf8'),/^---\nname: atelier-ds/);
- assert.equal((await readdir(join(base,'references'))).length,5);
+ assert.equal((await readdir(join(base,'references'))).length,7);
  assert.equal(run(d,'init').status,1);
 }));
 test('path and symlink escape rejected',withTemp(async d=>{
@@ -124,4 +124,76 @@ test('dark theme resolves complete tokens with readable foreground and no yellow
   assert.doesNotMatch(asset,/FAF7EF|EFECE3|url\(#stage\)/i);
  }
  assert.throws(()=>validate({surface:'mobile',artMode:'dark',title:'界面',summary:'正文',items:[{title:'正文'}]}),/artMode/);
+});
+
+test('same labeled split control and script ship in render, compose and installed Skill',withTemp(async d=>{
+ assert.equal(run(d,'init').status,0);
+ const base=join(d,'.agents/skills/atelier-ds');
+ for(const n of ['jobradar','resume','atelier'])assert.match(await readFile(join(base,'objects',n+'.svg'),'utf8'),/viewBox="0 0 112 112"/);
+ const css=await readFile(join(base,'appearance.css'),'utf8');
+ assert.match(css,/min-height:44px/);
+ assert.match(css,/@media print/);
+ assert.equal(run(d,'render','all','--out','demo').status,0);
+ for(const key of ['index',...Object.keys(templates)]){
+  const html=await readFile(join(d,'demo',key+'.html'),'utf8');
+  assert.match(html,/data-at-set-mode="light" aria-pressed="true".*data-at-set-mode="dark"/);
+ }
+ assert.equal(run(d,'scaffold','site','--out','brief').status,0);
+ assert.equal(run(d,'compose','brief/brief.json','--out','site').status,0);
+ assert.match(await readFile(join(d,'site/index.html'),'utf8'),/data-at-set-mode="dark"/);
+ assert.equal(await readFile(join(d,'site/appearance.js'),'utf8'),await readFile(join(base,'appearance.js'),'utf8'));
+}));
+test('catalog surface seams and studio blue have independent mode values',async()=>{
+ const {color,darkColor}=JSON.parse(await readFile('src/tokens.json','utf8'));
+ const contrast=(a,b)=>{
+  const lum=(s)=>s.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0);
+  const [h,l]=[lum(a),lum(b)].sort((x,y)=>y-x);
+  return(h+.05)/(l+.05);
+ };
+ for(const p of [color,darkColor]){
+  for(const b of ['bg','surface','catalog-tile','segment-face','segment-track'])assert(contrast(p.muted,p[b])>=4.5,b);
+  for(const b of ['button-studio','button-studio-hover'])assert(contrast(p['on-accent'],p[b])>=4.5,b);
+ }
+ for(const k of ['catalog-rim','catalog-top','button-studio','segment-edge','segment-track','segment-face'])assert.notEqual(color[k],darkColor[k],k);
+});
+test('studio blue is the same as the system action; danger has a distinct role',async()=>{
+ const {color,darkColor}=JSON.parse(await readFile('src/tokens.json','utf8'));
+ for (const palette of [color,darkColor]){
+  assert.equal(palette['button-studio'],palette.accent);
+  assert.equal(palette['button-studio-hover'],palette['accent-hover']);
+  assert.notEqual(palette['button-studio'],palette.danger);
+ }
+});
+
+test('base surfaces and text stay neutral, while blue is reserved for actions',async()=>{
+ const {color,darkColor}=JSON.parse(await readFile('src/tokens.json','utf8'));
+ const nearGray=x=>{
+  const rgb=x.substring(1,7).match(/../g).map(k=>parseInt(k,16));
+  return Math.max(...rgb)-Math.min(...rgb)<=3;
+ };
+ for(const p of [color,darkColor]){
+  for(const k of ['bg','surface','surface-raised','surface-recessed','ink','muted','border','catalog-tile','catalog-rim','segment-track','segment-face','segment-edge','hover-surface','overlay']){
+   assert(nearGray(p[k]),k+' is tinted: '+p[k]);
+  }
+  assert(!nearGray(p.accent));
+ }
+ assert.equal(color.bg,'#FFFFFF');
+ assert.equal(darkColor.bg,'#1A1A1C');
+ assert.equal(darkColor.surface,'#232325');
+});
+
+test('product detail routes have headings, real links and non-dialog navigation',withTemp(async d=>{
+ assert.equal(run(d,'scaffold','product-detail','--out','brief').status,0);
+ const built=run(d,'product','brief/brief.json','--out','detail');assert.equal(built.status,0,built.stderr);
+ const h=await readFile(join(d,'detail/index.html'),'utf8');
+ for(const x of ['id="features"','id="get-started"','aria-current="page"','data-at-set-mode="dark"','JobRadar'])assert(h.includes(x),x);
+ assert(!h.includes('<dialog'));
+ await readFile(join(d,'detail/product-detail.css'));
+ await readFile(join(d,'detail/objects/jobradar.svg'));
+}));
+test('product briefs reject unsafe routes and escape user-supplied text',async()=>{
+ const {validateProduct,productPage}=await import('../src/product.mjs');
+ const sample=JSON.parse(await readFile('examples/jobradar.json','utf8'));
+ for(const href of ['javascript:alert(1)','//wrong.com/x','/a/../b','https://u:p@host.test/'])assert.throws(()=>validateProduct({...sample,primary:{...sample.primary,href}}));
+ assert.match(productPage({...sample,heading:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });

@@ -1,3 +1,4 @@
+import {appearance} from './appearance.mjs';
 import {readFile,lstat,realpath} from 'node:fs/promises';
 import {dirname,resolve,relative,sep,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -79,7 +80,7 @@ const statuses={todo:'待开始',doing:'进行中',done:'已完成'};
 const caption=b=>b.source?`<p class="at-caption">来源：${esc(b.source)}</p>`:'';
 const links=i=>i.url?`<a class="at-button" href="${esc(i.url)}">打开${esc(i.title)}</a>`:'';
 const factRows=b=>b.items.map(i=>`<li><strong>${esc(i.title)}</strong>${i.detail?`<span>${esc(i.detail)}</span>`:''}${i.url?`<a href="${esc(i.url)}">原文</a>`:''}</li>`).join('');
-const full=(b,inner)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(b.title)}</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./composition.css"><script src="./compose.js" defer></script></head><body data-at-profile="${b.surface}">${inner}</body></html>\n`;
+const full=(b,inner)=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(b.title)}</title><script src="./appearance.js"></script><link rel="stylesheet" href="./atelier.css"><link rel="stylesheet" href="./composition.css"><link rel="stylesheet" href="./appearance.css"><script src="./compose.js" defer></script></head><body data-at-profile="${b.surface}"><div class="at-modebar at-no-print">${appearance()}</div>${inner}</body></html>\n`;
 export function composeHtml(b, artwork){
  const title=esc(b.title),summary=esc(b.summary);
  const id=createHash('sha256').update(JSON.stringify({...b,image:undefined})).digest('hex').slice(0,18);

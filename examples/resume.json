@@ -1,0 +1,43 @@
+{
+  "name": "一句话简历",
+  "category": "求职工具",
+  "heading": "用真实经历，做一份能改的简历。",
+  "summary": "把目标岗位和真实经历交给你常用的 Agent。先预览一稿，改准个人职责和成果，再导出。",
+  "object": "resume",
+  "primary": {
+    "label": "打开简历工具",
+    "href": "https://resume-with-agent.longbonus2.chatgpt.site/"
+  },
+  "overview": [
+    {
+      "title": "针对岗位写",
+      "body": "根据目标岗位组织经历，不填没确认的学校、时间或数字。"
+    },
+    {
+      "title": "先预览再调整",
+      "body": "把 Agent 给出的内容导入网页，不满意可以接着改。"
+    },
+    {
+      "title": "导出或留档",
+      "body": "支持 PDF、Markdown 和 JSON，用于投递、编辑或下次复用。"
+    }
+  ],
+  "steps": [
+    {
+      "title": "复制启动提示词",
+      "body": "在工具里复制提示词，发给你平时用的 Agent。"
+    },
+    {
+      "title": "贴入目标与真实材料",
+      "body": "说明目标岗位、个人职责和已经确认的结果。"
+    },
+    {
+      "title": "导入预览并导出",
+      "body": "核对事实与版式，确认后选择需要的格式。"
+    }
+  ],
+  "secondary": {
+    "label": "查看 Agent 启动说明",
+    "href": "https://resume-with-agent.longbonus2.chatgpt.site/start.md"
+  }
+}
